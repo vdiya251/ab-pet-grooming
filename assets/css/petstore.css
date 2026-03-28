@@ -1,0 +1,96 @@
+.petstore-section{
+padding:70px 0;
+background:linear-gradient(180deg,#f6efff,#ffeaf4);
+text-align:center;
+}
+
+.petstore-title{
+font-size:42px;
+font-weight:800;
+color:#2a1443;
+margin-bottom:10px;
+}
+
+.petstore-subtitle{
+max-width:650px;
+margin:auto;
+color:#555;
+margin-bottom:40px;
+}
+
+/* GRID */
+
+.pet-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+margin-bottom:50px;
+}
+
+/* CARD */
+
+.pet-card{
+aspect-ratio:1/1;
+border:4px solid #5b21b6;
+border-radius:14px;
+overflow:hidden;
+background:white;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.pet-card:hover{
+transform:scale(1.05);
+box-shadow:0 12px 28px rgba(0,0,0,0.15);
+}
+
+.pet-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* CONTACT */
+
+.pet-contact p{
+font-size:18px;
+margin-bottom:15px;
+}
+
+.call-btn,
+.whatsapp-btn{
+display:inline-block;
+padding:12px 22px;
+border-radius:999px;
+margin:8px;
+text-decoration:none;
+font-weight:600;
+}
+
+.call-btn{
+background:#7b3fe4;
+color:white;
+}
+
+.whatsapp-btn{
+background:#25D366;
+color:white;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.pet-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:500px){
+
+.pet-grid{
+grid-template-columns:1fr;
+}
+
+}
