@@ -2,18 +2,17 @@
 
 <style>
 :root{
-  --royal-robes:#7158a6;
-  --royal-robes-dark:#5b4588;
-  --royal-robes-light:#8e79bf;
-  --page-bg-1:#f7f1ff;
-  --page-bg-2:#fff2f8;
-  --text-dark:#2a1443;
-  --text-soft:rgba(42,20,67,0.72);
+  --royal:#7158a6;
+  --royal-dark:#53397f;
+  --royal-light:#c78ae0;
+  --lavender:#f6f0fb;
+  --lavender-2:#fbf8fe;
+  --text:#241437;
+  --muted:#76678a;
   --white:#ffffff;
-  --glass:rgba(255,255,255,0.72);
-  --border:rgba(113,88,166,0.12);
-  --shadow:0 18px 50px rgba(30,10,60,0.12);
-  --radius-xl:28px;
+  --border:#ece3f5;
+  --shadow:0 18px 45px rgba(80,50,120,0.10);
+  --radius-xl:30px;
   --radius-lg:22px;
   --radius-md:16px;
 }
@@ -22,13 +21,13 @@
   box-sizing:border-box;
 }
 
+body{
+  background:#fff;
+  color:var(--text);
+}
+
 .boarding-page{
-  min-height:100vh;
-  background:
-    radial-gradient(900px 500px at 12% 10%, rgba(113,88,166,0.16), transparent 55%),
-    radial-gradient(900px 500px at 88% 12%, rgba(142,121,191,0.14), transparent 55%),
-    linear-gradient(180deg, var(--page-bg-1) 0%, var(--page-bg-2) 55%, #ffffff 100%);
-  padding:36px 0 80px;
+  background:linear-gradient(180deg,#fbf8fe 0%, #ffffff 35%);
 }
 
 .boarding-container{
@@ -36,986 +35,716 @@
   margin:0 auto;
 }
 
-/* ===== TOP HERO ===== */
+/* HERO */
 .boarding-hero{
-  border-radius:var(--radius-xl);
-  background:linear-gradient(135deg, #7158a6, #b783d3);
-  color:#fff;
-  padding:40px 34px;
-  box-shadow:var(--shadow);
-  margin-bottom:26px;
   position:relative;
+  min-height:620px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
   overflow:hidden;
+  background:
+    linear-gradient(rgba(36,20,55,0.35), rgba(36,20,55,0.28)),
+    url("assets/images/boarding/hero-bg.jpg") center/cover no-repeat;
 }
 
-.boarding-hero::before{
+.boarding-hero::after{
   content:"";
   position:absolute;
   inset:0;
   background:
-    radial-gradient(circle at 15% 20%, rgba(255,255,255,0.18), transparent 28%),
-    radial-gradient(circle at 80% 30%, rgba(255,255,255,0.12), transparent 30%);
+    radial-gradient(circle at 20% 30%, rgba(140,80,220,0.35), transparent 22%),
+    radial-gradient(circle at 80% 25%, rgba(180,120,235,0.28), transparent 20%),
+    radial-gradient(circle at 50% 60%, rgba(255,255,255,0.12), transparent 30%);
   pointer-events:none;
 }
 
-.boarding-hero-content{
+.hero-inner{
   position:relative;
-  z-index:1;
-  display:grid;
-  grid-template-columns:1.15fr 0.85fr;
-  gap:26px;
-  align-items:center;
+  z-index:2;
+  max-width:980px;
+  padding:60px 20px;
 }
 
-.boarding-hero h1{
-  margin:0 0 12px;
-  font-size:clamp(30px, 4vw, 52px);
-  font-weight:950;
-  line-height:1.05;
-  letter-spacing:-0.8px;
-}
-
-.boarding-hero p{
-  margin:0;
-  font-size:16px;
-  line-height:1.8;
-  max-width:720px;
+.hero-top{
+  color:#d8b48a;
+  font-size:clamp(28px,4vw,66px);
   font-weight:700;
-  color:rgba(255,255,255,0.94);
+  letter-spacing:1px;
+  margin-bottom:14px;
+  font-family: Georgia, "Times New Roman", serif;
 }
 
-.hero-badges{
-  margin-top:18px;
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-}
-
-.hero-badge{
-  padding:10px 14px;
-  border-radius:999px;
-  background:rgba(255,255,255,0.18);
-  border:1px solid rgba(255,255,255,0.28);
+.hero-main{
   color:#fff;
-  font-size:13px;
-  font-weight:900;
-  backdrop-filter:blur(8px);
+  font-size:clamp(40px,6vw,88px);
+  line-height:1.03;
+  margin:0 0 16px;
+  font-weight:800;
+  font-family: Georgia, "Times New Roman", serif;
 }
 
-.hero-actions{
-  margin-top:18px;
+.hero-sub{
+  color:rgba(255,255,255,0.92);
+  font-size:clamp(18px,2vw,26px);
+  line-height:1.6;
+  margin:0 auto;
+  max-width:900px;
+}
+
+.hero-crown{
+  font-size:44px;
+  color:#ffcf57;
+  margin:8px 0 4px;
+}
+
+/* SECTION COMMON */
+.section{
+  padding:90px 0;
+}
+
+.section-head{
+  text-align:center;
+  max-width:900px;
+  margin:0 auto 50px;
+}
+
+.section-icon{
+  font-size:28px;
+  color:#c66be3;
+  margin-bottom:10px;
+}
+
+.section-title{
+  font-size:clamp(34px,4.2vw,64px);
+  line-height:1.12;
+  margin:0 0 14px;
+  font-weight:700;
+  color:var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.section-sub{
+  font-size:clamp(17px,2vw,24px);
+  line-height:1.7;
+  color:var(--muted);
+  margin:0 auto;
+  max-width:980px;
+}
+
+/* INCLUDED */
+.included-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+  margin-top:20px;
+}
+
+.included-card{
+  text-align:center;
+  padding:18px 12px;
+}
+
+.included-icon{
+  width:72px;
+  height:72px;
+  margin:0 auto 16px;
+  border-radius:50%;
   display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-}
-
-.board-btn{
-  display:inline-flex;
   align-items:center;
   justify-content:center;
-  padding:12px 20px;
-  border-radius:999px;
-  text-decoration:none;
-  font-weight:900;
-  transition:0.22s ease;
-}
-
-.board-btn:hover{
-  transform:translateY(-2px);
-}
-
-.board-btn-primary{
-  background:#fff;
-  color:var(--royal-robes);
-  box-shadow:0 12px 24px rgba(0,0,0,0.10);
-}
-
-.board-btn-secondary{
-  background:rgba(255,255,255,0.16);
+  background:linear-gradient(135deg,#d48bea,#b36de1);
   color:#fff;
-  border:1px solid rgba(255,255,255,0.28);
+  font-size:28px;
+  box-shadow:var(--shadow);
 }
 
-.hero-note{
-  background:rgba(255,255,255,0.12);
-  border:1px solid rgba(255,255,255,0.22);
-  border-radius:24px;
-  padding:22px;
-  backdrop-filter:blur(10px);
+.included-card h3{
+  margin:0;
+  font-size:19px;
+  color:#403050;
+  font-weight:600;
 }
 
-.hero-note h3{
-  margin:0 0 8px;
-  font-size:22px;
-  font-weight:900;
+/* MEMBERSHIP */
+.membership-wrap{
+  padding-top:20px;
 }
 
-.hero-note p{
-  margin:0 0 14px;
-  font-size:15px;
-  line-height:1.7;
-}
-
-.hero-note-pills{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-}
-
-.hero-note-pills span{
-  padding:9px 12px;
-  border-radius:999px;
-  background:rgba(255,255,255,0.16);
-  border:1px solid rgba(255,255,255,0.22);
-  font-size:13px;
-  font-weight:900;
-}
-
-/* ===== BOARDING INFO CARDS ===== */
-.boarding-info-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:22px;
+.membership-head{
+  text-align:center;
   margin-bottom:28px;
 }
 
-.info-card{
-  background:rgba(255,255,255,0.72);
-  border:1px solid rgba(113,88,166,0.12);
-  border-radius:var(--radius-xl);
-  box-shadow:var(--shadow);
-  overflow:hidden;
-}
-
-.info-card-top{
-  background:linear-gradient(135deg, rgba(113,88,166,0.12), rgba(183,131,211,0.16));
-  padding:22px 24px 16px;
-  border-bottom:1px solid rgba(113,88,166,0.08);
-}
-
-.info-card-tag{
-  display:inline-block;
-  padding:8px 12px;
-  border-radius:999px;
-  background:var(--royal-robes);
-  color:#fff;
-  font-size:12px;
-  font-weight:900;
-  margin-bottom:12px;
-}
-
-.info-card h2{
-  margin:0 0 8px;
-  font-size:28px;
-  font-weight:950;
-  color:var(--text-dark);
-}
-
-.info-card p{
-  margin:0;
-  color:var(--text-soft);
-  line-height:1.7;
-  font-weight:700;
-}
-
-.info-card-body{
-  padding:22px 24px 24px;
-}
-
-.info-section-title{
-  margin:0 0 12px;
-  font-size:18px;
-  font-weight:900;
-  color:var(--text-dark);
-}
-
-.price-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin-bottom:18px;
-}
-
-.price-box{
-  background:#fff;
-  border:1px solid rgba(113,88,166,0.10);
-  border-radius:18px;
-  padding:14px;
-}
-
-.price-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  padding:10px 0;
-  font-size:14px;
-  font-weight:800;
-  color:#4c3d63;
-}
-
-.price-row + .price-row{
-  border-top:1px dashed rgba(113,88,166,0.18);
-}
-
-.price-row b{
-  font-size:18px;
-  color:var(--text-dark);
-}
-
-.feature-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-bottom:18px;
-}
-
-.feature-item{
-  background:#fff;
-  border:1px solid rgba(113,88,166,0.10);
-  border-radius:16px;
-  padding:12px 14px;
-  font-size:14px;
-  font-weight:800;
-  color:#4a3a61;
-}
-
-.criteria-box{
-  background:#fff;
-  border:1px solid rgba(113,88,166,0.10);
-  border-radius:18px;
-  padding:14px;
-}
-
-.criteria-box h4{
-  margin:0 0 8px;
-  font-size:16px;
-  font-weight:900;
-  color:var(--text-dark);
-}
-
-.criteria-box ul{
-  margin:0;
-  padding-left:18px;
-  color:var(--text-soft);
-  line-height:1.7;
-  font-weight:700;
-}
-
-.info-card-actions{
-  margin-top:16px;
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-}
-
-.soft-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:11px 18px;
-  border-radius:999px;
-  background:var(--royal-robes);
-  color:#fff;
-  text-decoration:none;
-  font-weight:900;
-  box-shadow:0 12px 24px rgba(113,88,166,0.18);
-}
-
-.ghost-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:11px 18px;
-  border-radius:999px;
-  background:#fff;
-  color:var(--text-dark);
-  text-decoration:none;
-  font-weight:900;
-  border:1px solid rgba(113,88,166,0.12);
-}
-
-/* ===== FORM + SIDE ===== */
-.form-layout{
-  display:grid;
-  grid-template-columns:1.45fr 0.55fr;
-  gap:22px;
-  align-items:start;
-}
-
-.boarding-form-card,
-.boarding-side-card{
-  background:rgba(255,255,255,0.72);
-  border:1px solid rgba(113,88,166,0.12);
-  border-radius:var(--radius-xl);
-  box-shadow:var(--shadow);
-}
-
-.boarding-form-card{
-  overflow:hidden;
-}
-
-.form-head{
-  padding:24px 26px 12px;
-  border-bottom:1px solid rgba(113,88,166,0.08);
-  background:linear-gradient(135deg, rgba(113,88,166,0.08), rgba(183,131,211,0.10));
-}
-
-.form-head h2{
-  margin:0 0 6px;
-  font-size:30px;
-  font-weight:950;
-  color:var(--text-dark);
-}
-
-.form-head p{
-  margin:0;
-  color:var(--text-soft);
-  line-height:1.7;
-  font-weight:700;
-}
-
-.boarding-form{
-  padding:22px 26px 26px;
-}
-
-.form-block{
-  background:#fff;
-  border:1px solid rgba(113,88,166,0.10);
-  border-radius:22px;
-  padding:18px;
-  margin-bottom:16px;
-}
-
-.form-block h3{
-  margin:0 0 14px;
-  font-size:17px;
-  font-weight:950;
-  color:var(--text-dark);
-}
-
-.form-row{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
-  margin-bottom:14px;
-}
-
-.form-row:last-child{
-  margin-bottom:0;
-}
-
-.form-field{
-  display:flex;
-  flex-direction:column;
-}
-
-.form-field label{
-  margin-bottom:7px;
-  font-size:13px;
-  font-weight:900;
-  color:rgba(42,20,67,0.86);
-}
-
-.form-field input,
-.form-field select,
-.form-field textarea{
-  width:100%;
-  padding:13px 14px;
-  border-radius:14px;
-  border:1px solid rgba(113,88,166,0.16);
-  outline:none;
-  background:#fff;
-  color:var(--text-dark);
-  font-size:14px;
-  font-weight:700;
-  transition:0.18s ease;
-}
-
-.form-field textarea{
-  resize:vertical;
-  min-height:110px;
-}
-
-.form-field input:focus,
-.form-field select:focus,
-.form-field textarea:focus{
-  border-color:rgba(113,88,166,0.34);
-  box-shadow:0 0 0 4px rgba(113,88,166,0.08);
-}
-
-.form-check{
-  display:flex;
-  gap:10px;
-  align-items:flex-start;
-  margin-top:4px;
-}
-
-.form-check input{
-  margin-top:4px;
-  transform:scale(1.08);
-}
-
-.form-check label{
-  font-size:13px;
-  font-weight:800;
-  color:rgba(42,20,67,0.82);
-  line-height:1.6;
-}
-
-.form-note{
-  margin-top:10px;
-  background:rgba(113,88,166,0.08);
-  border:1px solid rgba(113,88,166,0.12);
-  border-radius:14px;
-  padding:12px 14px;
-  font-size:13px;
-  font-weight:800;
-  color:rgba(42,20,67,0.76);
-  line-height:1.6;
-}
-
-.form-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:6px;
-}
-
-.submit-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:13px 22px;
-  border:none;
-  border-radius:999px;
-  background:linear-gradient(135deg, var(--royal-robes), var(--royal-robes-light));
-  color:#fff;
-  font-weight:900;
-  cursor:pointer;
-  box-shadow:0 12px 24px rgba(113,88,166,0.18);
-}
-
-.form-msg{
-  min-height:20px;
-  margin-top:10px;
-  font-size:13px;
-  font-weight:900;
-  color:var(--text-dark);
-}
-
-/* ===== SIDE CARD ===== */
-.boarding-side-card{
-  padding:22px;
-  position:sticky;
-  top:92px;
-}
-
-.boarding-side-card h3{
+.membership-head h2{
+  font-size:clamp(34px,4vw,62px);
   margin:0 0 10px;
-  font-size:24px;
-  font-weight:950;
-  color:var(--text-dark);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight:700;
 }
 
-.boarding-side-card ul{
+.membership-head p{
+  color:var(--muted);
+  font-size:clamp(17px,2vw,23px);
   margin:0;
-  padding-left:18px;
-  color:var(--text-soft);
-  line-height:1.9;
-  font-weight:800;
 }
 
-.side-mini{
-  display:grid;
-  gap:10px;
-  margin-top:16px;
-}
-
-.side-mini-box{
-  background:#fff;
-  border:1px solid rgba(113,88,166,0.10);
+.boarding-toggle{
+  width:max-content;
+  margin:0 auto 34px;
+  background:#f3eef9;
   border-radius:18px;
-  padding:14px;
+  padding:8px;
+  display:flex;
+  gap:8px;
 }
 
-.side-mini-box strong{
+.boarding-tab{
+  border:none;
+  background:transparent;
+  padding:14px 28px;
+  border-radius:14px;
+  font-size:18px;
+  font-weight:700;
+  color:#6e6280;
+  cursor:pointer;
+  transition:.25s ease;
+}
+
+.boarding-tab.active{
+  background:linear-gradient(135deg,#8a46db,#b85add);
+  color:#fff;
+  box-shadow:0 10px 24px rgba(138,70,219,0.22);
+}
+
+.plan-panel{
+  display:none;
+}
+
+.plan-panel.active{
   display:block;
-  margin-bottom:4px;
-  color:var(--text-dark);
+}
+
+.plan-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+}
+
+.plan-card{
+  background:#fbf8fd;
+  border:1px solid var(--border);
+  border-radius:26px;
+  padding:24px 26px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  position:relative;
+}
+
+.plan-card.outline{
+  background:#fff;
+  border:2px solid #c7b6dd;
+}
+
+.plan-badge{
+  position:absolute;
+  right:18px;
+  top:-12px;
+  background:#a448df;
+  color:#fff;
   font-size:14px;
-  font-weight:950;
+  font-weight:700;
+  padding:8px 14px;
+  border-radius:999px;
 }
 
-.side-mini-box span{
-  display:block;
-  color:var(--text-soft);
-  font-size:13px;
-  font-weight:800;
+.plan-left{
+  display:flex;
+  align-items:center;
+  gap:18px;
 }
 
-/* ===== RESPONSIVE ===== */
+.plan-icon{
+  width:62px;
+  height:62px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#cb7be7,#a54fe0);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:26px;
+  flex-shrink:0;
+}
+
+.plan-text h3{
+  margin:0 0 6px;
+  font-size:26px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight:700;
+}
+
+.plan-text p{
+  margin:0;
+  color:var(--muted);
+  font-size:17px;
+}
+
+.plan-price{
+  font-size:28px;
+  font-weight:700;
+  color:#9f61d8;
+  font-family: Georgia, "Times New Roman", serif;
+  white-space:nowrap;
+}
+
+/* ADDITIONAL OPTIONS */
+.additional-wrap{
+  margin-top:28px;
+}
+
+.additional-wrap h3{
+  margin:0 0 20px;
+  font-size:28px;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.option-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.option-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:18px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+
+.option-card h4{
+  margin:0 0 6px;
+  font-size:18px;
+  font-weight:700;
+}
+
+.option-card p{
+  margin:0;
+  color:var(--muted);
+  font-size:15px;
+}
+
+.option-card .option-price{
+  color:#9f61d8;
+  font-size:22px;
+  font-weight:700;
+  font-family: Georgia, "Times New Roman", serif;
+  white-space:nowrap;
+}
+
+.criteria-row{
+  margin-top:34px;
+  display:flex;
+  justify-content:center;
+  gap:60px;
+  flex-wrap:wrap;
+  color:#8a77a3;
+  font-size:18px;
+  font-weight:600;
+}
+
+.criteria-row span{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* CAT CARD */
+.cat-card-wrap{
+  padding:70px 0 100px;
+}
+
+.cat-card{
+  max-width:700px;
+  margin:0 auto;
+  background:#fbf6fd;
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:42px 34px;
+  text-align:center;
+  box-shadow:var(--shadow);
+}
+
+.cat-circle{
+  width:92px;
+  height:92px;
+  border-radius:50%;
+  margin:0 auto 24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:40px;
+  color:#fff;
+  background:linear-gradient(135deg,#b255df,#8d45dc);
+}
+
+.cat-card h2{
+  margin:0 0 8px;
+  font-size:54px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight:700;
+}
+
+.cat-card .cat-sub{
+  color:var(--muted);
+  font-size:22px;
+  margin-bottom:20px;
+}
+
+.cat-price{
+  font-size:62px;
+  font-family: Georgia, "Times New Roman", serif;
+  color:#a560e0;
+  margin:0 0 6px;
+  font-weight:700;
+}
+
+.cat-price small{
+  font-size:26px;
+  color:#7f7092;
+}
+
+.cat-desc{
+  color:var(--muted);
+  font-size:20px;
+  line-height:1.7;
+  max-width:600px;
+  margin:0 auto;
+}
+
+/* CTA */
+.boarding-cta{
+  text-align:center;
+  margin-top:40px;
+}
+
+.boarding-cta a{
+  display:inline-block;
+  padding:14px 26px;
+  border-radius:999px;
+  background:linear-gradient(135deg,#8a46db,#b85add);
+  color:#fff;
+  text-decoration:none;
+  font-size:18px;
+  font-weight:700;
+  box-shadow:0 14px 26px rgba(138,70,219,0.22);
+}
+
+.boarding-cta a:hover{
+  transform:translateY(-2px);
+}
+
+/* RESPONSIVE */
 @media (max-width: 980px){
-  .boarding-hero-content,
-  .boarding-info-grid,
-  .form-layout{
-    grid-template-columns:1fr;
+  .included-grid,
+  .plan-grid,
+  .option-grid{
+    grid-template-columns:1fr 1fr;
   }
 
-  .boarding-side-card{
-    position:static;
+  .hero-main{
+    font-size:56px;
+  }
+
+  .hero-top{
+    font-size:42px;
   }
 }
 
 @media (max-width: 700px){
-  .form-row,
-  .price-grid,
-  .feature-grid{
+  .boarding-hero{
+    min-height:520px;
+  }
+
+  .included-grid,
+  .plan-grid,
+  .option-grid{
     grid-template-columns:1fr;
   }
 
-  .boarding-hero,
-  .boarding-form,
-  .info-card-body,
-  .info-card-top,
-  .boarding-side-card{
-    padding-left:18px;
-    padding-right:18px;
+  .plan-card,
+  .option-card{
+    flex-direction:column;
+    align-items:flex-start;
   }
 
-  .boarding-hero{
-    padding:28px 18px;
+  .plan-price,
+  .option-card .option-price{
+    margin-left:80px;
+  }
+
+  .section{
+    padding:70px 0;
+  }
+
+  .cat-card{
+    padding:30px 20px;
+  }
+
+  .cat-card h2{
+    font-size:40px;
+  }
+
+  .cat-price{
+    font-size:48px;
+  }
+
+  .criteria-row{
+    gap:18px;
+    align-items:flex-start;
+    justify-content:flex-start;
   }
 }
 </style>
 
 <section class="boarding-page">
-  <div class="boarding-container">
 
-    <!-- HERO -->
-    <section class="boarding-hero">
-      <div class="boarding-hero-content">
-        <div>
-          <h1>Pet Boarding</h1>
-          <p>
-            Safe, loving and hygienic boarding for dogs and cats with comfort-first care, personal attention and daily support.
-          </p>
+  <!-- HERO -->
+  <section class="boarding-hero">
+    <div class="hero-inner">
+      <div class="hero-top">PREMIUM PET BOARDING</div>
+      <div class="hero-crown">♕</div>
+      <h1 class="hero-main">Royal Pet Boarding</h1>
+      <p class="hero-sub">Big on Love. Big on Savings. — A regal stay for your furry royalty.</p>
+    </div>
+  </section>
 
-          <div class="hero-badges">
-            <span class="hero-badge">Royal Robes Theme</span>
-            <span class="hero-badge">Comfort First</span>
-            <span class="hero-badge">Daily Updates</span>
+  <!-- HOME AWAY -->
+  <section class="section">
+    <div class="boarding-container">
+      <div class="section-head">
+        <div class="section-icon">✦</div>
+        <h2 class="section-title">A Home Away From Home</h2>
+        <p class="section-sub">
+          At AB Pet Grooming, we treat every pet like royalty. Whether you’re away for a day or a month, your furry companion will enjoy personalized care, freshly cooked meals, daily walks, and plenty of love in a safe, comfortable environment.
+        </p>
+      </div>
+
+      <div class="section-head" style="margin-top:70px; margin-bottom:34px;">
+        <h2 class="section-title" style="font-size:52px;">What's Included</h2>
+      </div>
+
+      <div class="included-grid">
+        <div class="included-card">
+          <div class="included-icon">🎥</div>
+          <h3>Daily Video Updates</h3>
+        </div>
+
+        <div class="included-card">
+          <div class="included-icon">🍽</div>
+          <h3>Customized Feeding</h3>
+        </div>
+
+        <div class="included-card">
+          <div class="included-icon">🍲</div>
+          <h3>Freshly Cooked Food</h3>
+        </div>
+
+        <div class="included-card">
+          <div class="included-icon">🐾</div>
+          <h3>3× Daily Walks</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBERSHIP -->
+  <section class="section membership-wrap">
+    <div class="boarding-container">
+
+      <div class="membership-head">
+        <h2>Membership Plans</h2>
+        <p>Find the perfect plan for your pet's royal stay</p>
+      </div>
+
+      <div class="boarding-toggle">
+        <button class="boarding-tab active" data-target="dogsPanel">🐶 Dogs</button>
+        <button class="boarding-tab" data-target="catsPanel">🐱 Cats</button>
+      </div>
+
+      <!-- DOGS -->
+      <div class="plan-panel active" id="dogsPanel">
+        <div class="plan-grid">
+          <div class="plan-card">
+            <div class="plan-left">
+              <div class="plan-icon">🕒</div>
+              <div class="plan-text">
+                <h3>Day Boarding</h3>
+                <p>12 Hours in a Day</p>
+              </div>
+            </div>
+            <div class="plan-price">₹800</div>
           </div>
 
-          <div class="hero-actions">
-            <a href="#boardingForm" class="board-btn board-btn-primary">Book Boarding</a>
-            <a href="https://wa.me/918828719786" target="_blank" class="board-btn board-btn-secondary">WhatsApp Us</a>
+          <div class="plan-card">
+            <div class="plan-left">
+              <div class="plan-icon">🏠</div>
+              <div class="plan-text">
+                <h3>Per Day</h3>
+                <p>24 Hours in a Day</p>
+              </div>
+            </div>
+            <div class="plan-price">₹1,200</div>
+          </div>
+
+          <div class="plan-card">
+            <div class="plan-badge">Popular</div>
+            <div class="plan-left">
+              <div class="plan-icon">⭐</div>
+              <div class="plan-text">
+                <h3>Silver Plan</h3>
+                <p>10 Days · Save ₹2,000</p>
+              </div>
+            </div>
+            <div class="plan-price">₹10,000</div>
+          </div>
+
+          <div class="plan-card outline">
+            <div class="plan-badge">Best Value</div>
+            <div class="plan-left">
+              <div class="plan-icon">♕</div>
+              <div class="plan-text">
+                <h3>Gold Plan</h3>
+                <p>20 Days · Save ₹4,000</p>
+              </div>
+            </div>
+            <div class="plan-price">₹20,000</div>
+          </div>
+
+          <div class="plan-card">
+            <div class="plan-left">
+              <div class="plan-icon">💎</div>
+              <div class="plan-text">
+                <h3>Diamond Plan</h3>
+                <p>30 Days / Year · Save ₹4,000</p>
+              </div>
+            </div>
+            <div class="plan-price">₹32,000</div>
+          </div>
+
+          <div class="plan-card">
+            <div class="plan-badge">Premium</div>
+            <div class="plan-left">
+              <div class="plan-icon">🏅</div>
+              <div class="plan-text">
+                <h3>Platinum Plan</h3>
+                <p>60 Days / Year · Save ₹12,000</p>
+              </div>
+            </div>
+            <div class="plan-price">₹60,000</div>
           </div>
         </div>
 
-        <div class="hero-note">
-          <h3>Quick Note</h3>
-          <p>Vaccinated and tick-free pets only. We maintain a calm, clean and caring environment for every pet.</p>
-          <div class="hero-note-pills">
-            <span>Dogs</span>
-            <span>Cats</span>
-            <span>Day Care</span>
+        <div class="additional-wrap">
+          <h3>Additional Options</h3>
+
+          <div class="option-grid">
+            <div class="option-card">
+              <div>
+                <h4>Long Term (1 Year)</h4>
+                <p>365 Days · Save ₹38,000</p>
+              </div>
+              <div class="option-price">₹3,99,999</div>
+            </div>
+
+            <div class="option-card">
+              <div>
+                <h4>Luxury Room</h4>
+                <p>Per Day</p>
+              </div>
+              <div class="option-price">₹1,500</div>
+            </div>
+
+            <div class="option-card">
+              <div>
+                <h4>Playtime Only</h4>
+                <p>6 Hours</p>
+              </div>
+              <div class="option-price">₹500</div>
+            </div>
+
+            <div class="option-card">
+              <div>
+                <h4>Giant Breed</h4>
+                <p>Per Day</p>
+              </div>
+              <div class="option-price">₹1,500</div>
+            </div>
+          </div>
+
+          <div class="criteria-row">
+            <span>⬡ Pet must be vaccinated</span>
+            <span>✳ Pet must be tick & parasite-free</span>
+          </div>
+        </div>
+
+        <div class="boarding-cta">
+          <a href="book-appointment.php">Book Dog Boarding</a>
+        </div>
+      </div>
+
+      <!-- CATS -->
+      <div class="plan-panel" id="catsPanel">
+        <div class="cat-card-wrap">
+          <div class="cat-card">
+            <div class="cat-circle">🐱</div>
+            <h2>Cat Boarding</h2>
+            <div class="cat-sub">Per Day (without food)</div>
+            <div class="cat-price">₹300<small>/day</small></div>
+            <p class="cat-desc">
+              Includes daily care, safe enclosure & lots of love. Food can be arranged on request.
+            </p>
+          </div>
+
+          <div class="criteria-row" style="margin-top:34px;">
+            <span>⬡ Pet must be vaccinated</span>
+            <span>✳ Pet must be tick & parasite-free</span>
+          </div>
+
+          <div class="boarding-cta">
+            <a href="book-appointment.php">Book Cat Boarding</a>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- DOG + CAT INFO -->
-    <section class="boarding-info-grid">
+    </div>
+  </section>
 
-      <div class="info-card">
-        <div class="info-card-top">
-          <span class="info-card-tag">Dog Boarding & Day Care</span>
-          <h2>AB Dog Boarding & Day Care Center</h2>
-          <p>Big on love. Big on savings. Choose the plan that fits your routine and your pet’s comfort.</p>
-        </div>
-
-        <div class="info-card-body">
-          <h3 class="info-section-title">Pricing</h3>
-
-          <div class="price-grid">
-            <div class="price-box">
-              <div class="price-row"><span>Day Boarding</span><b>₹800</b></div>
-              <div class="price-row"><span>Per Day (24 hrs)</span><b>₹1200</b></div>
-              <div class="price-row"><span>Luxury Room</span><b>₹1500</b></div>
-              <div class="price-row"><span>Playing (6 hrs)</span><b>₹500</b></div>
-              <div class="price-row"><span>Giant Breed</span><b>₹1500</b></div>
-            </div>
-
-            <div class="price-box">
-              <div class="price-row"><span>Silver Plan</span><b>₹10,000</b></div>
-              <div class="price-row"><span>Gold Plan</span><b>₹20,000</b></div>
-              <div class="price-row"><span>Diamond Plan</span><b>₹32,000</b></div>
-              <div class="price-row"><span>Platinum Plan</span><b>₹60,000</b></div>
-              <div class="price-row"><span>Long Term</span><b>₹3,99,999</b></div>
-            </div>
-          </div>
-
-          <h3 class="info-section-title">Included</h3>
-          <div class="feature-grid">
-            <div class="feature-item">Daily Video Updates</div>
-            <div class="feature-item">Freshly Cooked Food</div>
-            <div class="feature-item">Custom Feeding</div>
-            <div class="feature-item">3 Times Daily Walk</div>
-          </div>
-
-          <div class="criteria-box">
-            <h4>Basic Boarding Criteria</h4>
-            <ul>
-              <li>Pet should be vaccinated</li>
-              <li>Pet should be tick and parasite-free</li>
-            </ul>
-          </div>
-
-          <div class="info-card-actions">
-            <a href="#boardingForm" class="soft-btn">Book Dog Boarding</a>
-            <a href="contact.php" class="ghost-btn">Contact Us</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="info-card">
-        <div class="info-card-top">
-          <span class="info-card-tag">Cat Boarding</span>
-          <h2>AB Cat Boarding Center</h2>
-          <p>Calm, cozy and hygienic cat boarding with gentle handling and comfort-first care.</p>
-        </div>
-
-        <div class="info-card-body">
-          <h3 class="info-section-title">Pricing</h3>
-
-          <div class="price-box" style="margin-bottom:18px;">
-            <div class="price-row"><span>Per Day (Without Food)</span><b>₹300</b></div>
-          </div>
-
-          <h3 class="info-section-title">Included</h3>
-          <div class="feature-grid">
-            <div class="feature-item">Quiet & Stress-Free Space</div>
-            <div class="feature-item">Clean Bedding</div>
-            <div class="feature-item">Gentle Handling</div>
-            <div class="feature-item">Regular Updates</div>
-          </div>
-
-          <div class="criteria-box">
-            <h4>Basic Boarding Criteria</h4>
-            <ul>
-              <li>Pet should be vaccinated</li>
-              <li>Pet should be tick and parasite-free</li>
-            </ul>
-          </div>
-
-          <div class="info-card-actions">
-            <a href="#boardingForm" class="soft-btn">Book Cat Boarding</a>
-            <a href="contact.php" class="ghost-btn">Contact Us</a>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- FORM + SIDE -->
-    <section class="form-layout">
-
-      <div class="boarding-form-card">
-        <div class="form-head">
-          <h2>Book Boarding</h2>
-          <p>Fill only the important details below. Our team will confirm your request after checking availability.</p>
-        </div>
-
-        <form id="boardingForm" class="boarding-form" method="POST" action="submit_boarding.php">
-
-          <div class="form-block">
-            <h3>Owner Details</h3>
-
-            <div class="form-row">
-              <div class="form-field">
-                <label>Owner Name *</label>
-                <input
-                  type="text"
-                  name="owner_name"
-                  id="owner_name"
-                  maxlength="30"
-                  pattern="[A-Za-z ]{1,30}"
-                  placeholder="Enter owner name"
-                  required>
-              </div>
-
-              <div class="form-field">
-                <label>Phone Number *</label>
-                <input
-                  type="tel"
-                  name="phone"
-                  id="phone"
-                  maxlength="10"
-                  pattern="[0-9]{10}"
-                  inputmode="numeric"
-                  placeholder="10-digit number"
-                  required>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-field">
-                <label>Email</label>
-                <input type="email" name="email" id="email" placeholder="example@gmail.com">
-              </div>
-
-              <div class="form-field">
-                <label>City / Area</label>
-                <input type="text" name="city" id="city" maxlength="30" placeholder="Chembur, Mumbai">
-              </div>
-            </div>
-          </div>
-
-          <div class="form-block">
-            <h3>Pet Details</h3>
-
-            <div class="form-row">
-              <div class="form-field">
-                <label>Pet Name *</label>
-                <input
-                  type="text"
-                  name="pet_name"
-                  id="pet_name"
-                  maxlength="30"
-                  pattern="[A-Za-z ]{1,30}"
-                  placeholder="Enter pet name"
-                  required>
-              </div>
-
-              <div class="form-field">
-                <label>Pet Type *</label>
-                <select name="pet_type" id="pet_type" required>
-                  <option value="">Select Pet Type</option>
-                  <option value="Dog">Dog</option>
-                  <option value="Cat">Cat</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-field">
-                <label>Breed *</label>
-                <input
-                  type="text"
-                  name="breed"
-                  id="breed"
-                  maxlength="30"
-                  pattern="[A-Za-z ]{1,30}"
-                  placeholder="Eg. Shih Tzu / Persian"
-                  required>
-              </div>
-
-              <div class="form-field">
-                <label>Age *</label>
-                <input
-                  type="number"
-                  name="age"
-                  id="age"
-                  min="0"
-                  max="30"
-                  step="0.5"
-                  placeholder="Eg. 2"
-                  required>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-field">
-                <label>Gender *</label>
-                <select name="gender" id="gender" required>
-                  <option value="">Select Gender</option>
-                  <option value="Male">Male</option>
-                  <option value="Female">Female</option>
-                </select>
-              </div>
-
-              <div class="form-field">
-                <label>Special Notes</label>
-                <textarea name="notes" id="notes" maxlength="150" placeholder="Medicine / allergy / food notes"></textarea>
-              </div>
-            </div>
-          </div>
-
-          <div class="form-block">
-            <h3>Boarding Details</h3>
-
-            <div class="form-row">
-              <div class="form-field">
-                <label>Boarding Type *</label>
-                <select name="boarding_type" id="boarding_type" required>
-                  <option value="">Select Boarding Type</option>
-                  <option value="Day Boarding">Day Boarding</option>
-                  <option value="Overnight Boarding">Overnight Boarding</option>
-                </select>
-              </div>
-
-              <div class="form-field">
-                <label>Emergency Contact *</label>
-                <input
-                  type="tel"
-                  name="emergency_contact"
-                  id="emergency_contact"
-                  maxlength="10"
-                  pattern="[0-9]{10}"
-                  inputmode="numeric"
-                  placeholder="10-digit number"
-                  required>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-field">
-                <label>Check-in Date *</label>
-                <input type="date" name="checkin_date" id="checkinDate" required>
-              </div>
-
-              <div class="form-field">
-                <label>Check-out Date *</label>
-                <input type="date" name="checkout_date" id="checkoutDate" required>
-              </div>
-            </div>
-
-            <div class="form-check">
-              <input type="checkbox" id="vaccinated" name="vaccinated_confirm" value="Yes" required>
-              <label for="vaccinated">I confirm my pet is vaccinated and tick / parasite-free. *</label>
-            </div>
-
-            <div class="form-note">
-              Please enter only valid details. Names should not contain numbers, phone fields should not contain letters, and dates must be correct.
-            </div>
-          </div>
-
-          <div class="form-actions">
-            <button type="submit" class="submit-btn">Submit Booking Request</button>
-            <a href="https://wa.me/918828719786" target="_blank" class="ghost-btn">WhatsApp Us</a>
-          </div>
-
-          <div class="form-msg" id="formMsg"></div>
-        </form>
-      </div>
-
-      <aside class="boarding-side-card">
-        <h3>What happens next?</h3>
-        <ul>
-          <li>You submit your request</li>
-          <li>We call or WhatsApp to confirm the slot</li>
-          <li>Final details are checked at check-in</li>
-          <li>Your pet stays in a safe and loving environment</li>
-        </ul>
-
-        <div class="side-mini">
-          <div class="side-mini-box">
-            <strong>Dog Boarding</strong>
-            <span>Safe stay, routine care and playtime</span>
-          </div>
-
-          <div class="side-mini-box">
-            <strong>Cat Boarding</strong>
-            <span>Calm, clean and cozy stay</span>
-          </div>
-        </div>
-      </aside>
-
-    </section>
-
-  </div>
 </section>
 
 <script>
-(function(){
-  const checkin = document.getElementById("checkinDate");
-  const checkout = document.getElementById("checkoutDate");
-  const formMsg = document.getElementById("formMsg");
+document.addEventListener("DOMContentLoaded", function () {
+  const tabs = document.querySelectorAll(".boarding-tab");
+  const panels = document.querySelectorAll(".plan-panel");
 
-  const ownerName = document.getElementById("owner_name");
-  const petName = document.getElementById("pet_name");
-  const breed = document.getElementById("breed");
-  const phone = document.getElementById("phone");
-  const emergencyContact = document.getElementById("emergency_contact");
-  const age = document.getElementById("age");
+  tabs.forEach(tab => {
+    tab.addEventListener("click", function () {
+      tabs.forEach(t => t.classList.remove("active"));
+      panels.forEach(p => p.classList.remove("active"));
 
-  function onlyLetters(value){
-    return value.replace(/[^A-Za-z ]/g, '');
-  }
-
-  function onlyNumbers(value){
-    return value.replace(/[^0-9]/g, '');
-  }
-
-  if(ownerName){
-    ownerName.addEventListener("input", function(){
-      this.value = onlyLetters(this.value).slice(0,30);
+      this.classList.add("active");
+      const target = document.getElementById(this.dataset.target);
+      if (target) target.classList.add("active");
     });
-  }
-
-  if(petName){
-    petName.addEventListener("input", function(){
-      this.value = onlyLetters(this.value).slice(0,30);
-    });
-  }
-
-  if(breed){
-    breed.addEventListener("input", function(){
-      this.value = onlyLetters(this.value).slice(0,30);
-    });
-  }
-
-  if(phone){
-    phone.addEventListener("input", function(){
-      this.value = onlyNumbers(this.value).slice(0,10);
-    });
-  }
-
-  if(emergencyContact){
-    emergencyContact.addEventListener("input", function(){
-      this.value = onlyNumbers(this.value).slice(0,10);
-    });
-  }
-
-  if(age){
-    age.addEventListener("input", function(){
-      if(parseFloat(this.value) < 0){
-        this.value = "";
-      }
-    });
-  }
-
-  if(checkin && checkout){
-    const today = new Date();
-    const pad = (n) => String(n).padStart(2,'0');
-    const minDate = `${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
-
-    checkin.min = minDate;
-    checkout.min = minDate;
-
-    checkin.addEventListener("change", () => {
-      if(checkin.value){
-        checkout.min = checkin.value;
-        if(checkout.value && checkout.value < checkin.value){
-          checkout.value = "";
-          if(formMsg) formMsg.textContent = "Check-out date cannot be before check-in date.";
-        } else {
-          if(formMsg) formMsg.textContent = "";
-        }
-      }
-    });
-
-    checkout.addEventListener("change", () => {
-      if(checkin.value && checkout.value && checkout.value < checkin.value){
-        checkout.value = "";
-        if(formMsg) formMsg.textContent = "Check-out date cannot be before check-in date.";
-      } else {
-        if(formMsg) formMsg.textContent = "";
-      }
-    });
-  }
-})();
+  });
+});
 </script>
 
 <?php include "includes/footer.php"; ?>
